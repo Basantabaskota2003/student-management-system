@@ -35,7 +35,7 @@ export default function Layout() {
   const logout = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/api/auth/logout",
+        "https://student-management-system-olfo.vercel.app/api/auth/logout",
         {},
         {
           withCredentials: true,

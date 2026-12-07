@@ -35,7 +35,7 @@ const Login = () => {
               setLoginError("");
               console.log(values);
               let res = await axios.post(
-                "http://localhost:5000/api/auth/login",
+                "https://student-management-system-olfo.vercel.app/api/auth/login",
                 values,
                 {
                   withCredentials: true,

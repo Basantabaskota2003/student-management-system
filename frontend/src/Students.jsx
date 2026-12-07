@@ -9,7 +9,7 @@ const Students = () => {
   const getStudent = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/students/getstudents",
+        "https://student-management-system-olfo.vercel.app/api/students/getstudents",
       );
       setStudent(res.data.data);
     } catch (error) {
@@ -24,7 +24,7 @@ const Students = () => {
   const handleDelete = async (id) => {
     try {
       await axios.delete(
-        `http://localhost:5000/api/students/deletestudentbyid/${id}`,
+        `https://student-management-system-olfo.vercel.app/api/students/deletestudentbyid/${id}`,
       );
       await getStudent();
     } catch (error) {

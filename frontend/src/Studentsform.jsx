@@ -29,7 +29,7 @@ const StudentForm = () => {
   const getteacher = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/teachers/getteacher",
+        "https://student-management-system-olfo.vercel.app/api/teachers/getteacher",
       );
       setTeacher(res.data.data);
     } catch (error) {
@@ -44,7 +44,7 @@ const StudentForm = () => {
   const getcourse = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/courses/getcourse",
+        "https://student-management-system-olfo.vercel.app/api/courses/getcourse",
       );
       setCourse(res.data.data);
     } catch (error) {
@@ -59,7 +59,9 @@ const StudentForm = () => {
   useEffect(() => {
     if (isEdit) {
       axios
-        .get(`http://localhost:5000/api/students/getstudentbyid/${id}`)
+        .get(
+          `https://student-management-system-olfo.vercel.app/api/students/getstudentbyid/${id}`,
+        )
         .then((res) => {
           const s = res.data;
           setInitialValues({
@@ -88,11 +90,14 @@ const StudentForm = () => {
     try {
       if (isEdit) {
         await axios.put(
-          `http://localhost:5000/api/students/updatestudentbyid/${id}`,
+          `https://student-management-system-olfo.vercel.app/api/students/updatestudentbyid/${id}`,
           values,
         );
       } else {
-        await axios.post("http://localhost:5000/api/students/create", values);
+        await axios.post(
+          "https://student-management-system-olfo.vercel.app/api/students/create",
+          values,
+        );
       }
       navigate("/students");
     } catch (error) {

@@ -8,7 +8,6 @@ const CourseForm = () => {
   const { id } = useParams();
   const isEdit = Boolean(id);
 
-
   const [loading, setLoading] = useState(isEdit);
   const [teacher, setTeacher] = useState([]);
   const [initialValues, setInitialValues] = useState({
@@ -19,11 +18,10 @@ const CourseForm = () => {
     status: "active",
   });
 
-  
   const getteacher = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/teachers/getteacher",
+        "https://student-management-system-olfo.vercel.app/api/teachers/getteacher",
       );
       setTeacher(res.data.data);
     } catch (error) {
@@ -35,11 +33,12 @@ const CourseForm = () => {
     getteacher();
   }, []);
 
-
   useEffect(() => {
     if (isEdit) {
       axios
-        .get(`http://localhost:5000/api/courses/getcoursebyid/${id}`)
+        .get(
+          `https://student-management-system-olfo.vercel.app/api/courses/getcoursebyid/${id}`,
+        )
         .then((res) => {
           const c = res.data;
           setInitialValues({
@@ -85,7 +84,6 @@ const CourseForm = () => {
           </div>
         </div>
 
-        
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
           <Formik
             initialValues={initialValues}
@@ -94,12 +92,12 @@ const CourseForm = () => {
               try {
                 if (isEdit) {
                   await axios.put(
-                    `http://localhost:5000/api/courses/updatecoursebyid/${id}`,
+                    `https://student-management-system-olfo.vercel.app/api/courses/updatecoursebyid/${id}`,
                     values,
                   );
                 } else {
                   await axios.post(
-                    "http://localhost:5000/api/courses/create",
+                    "https://student-management-system-olfo.vercel.app/api/courses/create",
                     values,
                   );
                 }

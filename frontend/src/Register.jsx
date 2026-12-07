@@ -33,7 +33,7 @@ const Register = () => {
               console.log(values);
               setRegisterError("");
               let res = await axios.post(
-                "http://localhost:5000/api/auth/register",
+                "https://student-management-system-olfo.vercel.app/api/auth/register",
                 values,
               );
               console.log(res);

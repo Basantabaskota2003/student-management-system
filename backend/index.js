@@ -18,6 +18,8 @@ app.use(
     credentials: true,
   }),
 );
+
+console.log("server started");
 app.use(cookieParser());
 app.use(express.json());
 

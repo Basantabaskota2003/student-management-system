@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 let cached =
   global._mongoose || (global._mongoose = { conn: null, promise: null });
 
